@@ -23,7 +23,7 @@ QtObject {
   signal exited(int exitCode, int exitStatus)
 
   function exec(arg) {
-    if (__fmActive) Host.processKill(root)
+    if (__fmActive) { Host.processKill(root); __fmActive = false; __fmPid = null; __fmFinishing = true; running = false; __fmFinishing = false }
     if (Array.isArray(arg) || (arg && typeof arg.length === "number" && typeof arg !== "string")) command = arg
     else if (arg && typeof arg === "object") {
       if (arg.command !== undefined) command = arg.command
@@ -57,13 +57,13 @@ QtObject {
     }
     __fmActive = true
     __fmPid = Host.processStart(root, argv, environment, clearEnvironment, workingDirectory, stdinEnabled)
-    started()
   }
   function __fmFeed(parser, chunk) { if (parser && typeof parser.__fmFeed === "function") parser.__fmFeed(chunk) }
   function __fmEnd(parser) { if (parser && typeof parser.__fmEnd === "function") parser.__fmEnd() }
-  function __fmOnEvent(target, kind, a, b) {
-    if (target !== root) return
-    if (kind === "stdout") __fmFeed(stdout, a)
+  function __fmOnEvent(target, pid, kind, a, b) {
+    if (target !== root || pid !== __fmPid) return
+    if (kind === "started") started()
+    else if (kind === "stdout") __fmFeed(stdout, a)
     else if (kind === "stderr") __fmFeed(stderr, a)
     else if (kind === "exit") {
       __fmEnd(stdout); __fmEnd(stderr)
