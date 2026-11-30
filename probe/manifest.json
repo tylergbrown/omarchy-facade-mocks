@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tb.facade-probe",
+  "name": "Facade Probe",
+  "version": "0.1.0",
+  "author": "Tyler Brown",
+  "license": "MIT",
+  "description": "Records the shapes of the shell facades a bar widget sees (bar, shell, Commons, Ui, Quickshell, Quickshell.Io) to a JSON file, so Facade Mocks can be diffed against a real Omarchy install.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Widget.qml" },
+  "barWidget": {
+    "displayName": "Facade Probe",
+    "description": "Writes facade shapes to ~/.local/state/facade-probe/shapes.json a few seconds after it loads.",
+    "category": "Developer",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": { "probeDefault": "from-manifest" },
+    "schema": [ { "key": "probeDefault", "type": "string", "label": "Probe value (only used to see how settings arrive)" } ]
+  }
+}
