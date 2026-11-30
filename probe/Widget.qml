@@ -39,7 +39,7 @@ WidgetButton {
       moduleName: moduleName,
       settingsKeys: Object.keys(settings || {}).sort()
     }
-    kick.start()
+    mk.running = true
   }
 
   // ---- throwaway instances of every Io type and the bar Ui types (never started / shown)
@@ -52,6 +52,43 @@ WidgetButton {
   BarWidget { id: pBarWidget; visible: false }
   BarIconButton { id: pIconButton; visible: false }
   BarIndicator { id: pIndicator; visible: false }
+
+  // ---- event order: one Process with a SplitParser on stdout and a StdioCollector on stderr,
+  // and FileView load / write / watch, logged as they happen
+  property var events: []
+  function ev(name, data) { var e = events.slice(); e.push(data === undefined ? name : name + ":" + JSON.stringify(data)); events = e }
+  Process {
+    id: evProc
+    command: ["sh", "-c", "printf 'a\\nb\\nc'; printf 'err' >&2; exit 3"]
+    stdout: SplitParser { onRead: function(line) { root.ev("split.read", line) } }
+    stderr: StdioCollector { id: evErr; waitForEnd: true; onStreamFinished: root.ev("collector.streamFinished", evErr.text) }
+    onStarted: root.ev("started")
+    onRunningChanged: root.ev("runningChanged", running)
+    onExited: function(code, status) { root.ev("exited", [code, status, evErr.text]) }
+  }
+  FileView {
+    id: evWriter
+    path: root.stateDir + "/watched.txt"
+    printErrors: false
+    onLoaded: root.ev("writer.loaded")
+    onLoadFailed: function(err) { root.ev("writer.loadFailed", err) }
+    onSaved: root.ev("writer.saved")
+    onSaveFailed: function(err) { root.ev("writer.saveFailed", err) }
+  }
+  FileView {
+    id: evWatcher
+    path: ""
+    watchChanges: true
+    printErrors: false
+    onLoaded: root.ev("watcher.loaded", evWatcher.text())
+    onLoadFailed: function(err) { root.ev("watcher.loadFailed", err) }
+    onFileChanged: { root.ev("watcher.fileChanged"); evWatcher.reload() }
+  }
+  FileView { id: evMissing; path: root.stateDir + "/does-not-exist.json"; printErrors: false
+    onLoaded: root.ev("missing.loaded"); onLoadFailed: function(err) { root.ev("missing.loadFailed", err) } }
+  Timer { id: evStep1; interval: 400; onTriggered: { evWatcher.path = root.stateDir + "/watched.txt"; evStep2.start() } }
+  Timer { id: evStep2; interval: 600; onTriggered: { root.ev("watcher.textBeforeWrite", evWatcher.text()); evWriter.setText("two"); evStep3.start() } }
+  Timer { id: evStep3; interval: 800; onTriggered: root.ev("watcher.textAfterWrite", evWatcher.text()) }
 
   function rel(s) { return String(s).split(root.pluginDir).join("<PLUGIN_DIR>/") .split("<PLUGIN_DIR>//").join("<PLUGIN_DIR>/") }
 
@@ -133,16 +170,18 @@ WidgetButton {
         "BarIconButton": I.describe(pIconButton, 1),
         "BarIndicator": I.describe(pIndicator, 1)
       },
-      behaviour: behaviour()
+      behaviour: behaviour(),
+      events: events
     }
     return JSON.stringify(rec, null, 1)
   }
 
-  Timer { id: kick; interval: 3000; onTriggered: mk.running = true }
+  // mkdir first, then run the event-order checks, then record everything
   Process {
     id: mk
     command: ["mkdir", "-p", root.stateDir]
-    onExited: { out.setText(root.record()); root.done = true }
+    onExited: { evWriter.setText("one"); evProc.running = true; evStep1.start(); kick.start() }
   }
+  Timer { id: kick; interval: 3000; onTriggered: { out.setText(root.record()); root.done = true } }
   FileView { id: out; path: root.outPath; printErrors: true }
 }

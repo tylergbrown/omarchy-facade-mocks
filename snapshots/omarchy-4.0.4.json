@@ -159,6 +159,24 @@
    "r": false
   }
  },
+ "events": [
+  "writer.loadFailed:2",
+  "missing.loadFailed:2",
+  "writer.saved",
+  "runningChanged:true",
+  "started",
+  "split.read:\"a\"",
+  "split.read:\"b\"",
+  "split.read:\"c\"",
+  "collector.streamFinished:\"err\"",
+  "exited:[3,0,\"err\"]",
+  "runningChanged:false",
+  "watcher.loaded:\"one\"",
+  "watcher.textBeforeWrite:\"one\"",
+  "watcher.fileChanged",
+  "writer.saved",
+  "watcher.loaded:\"two\""
+ ],
  "format": 1,
  "lifecycle": {
   "atCompleted": {
@@ -909,6 +927,9 @@
       "enabled",
       "enabledChanged",
       "ensurePolished",
+      "ev",
+      "events",
+      "eventsChanged",
       "fixedHeight",
       "fixedHeightChanged",
       "fixedWidth",
@@ -2099,6 +2120,9 @@
       "enabled",
       "enabledChanged",
       "ensurePolished",
+      "ev",
+      "events",
+      "eventsChanged",
       "fixedHeight",
       "fixedHeightChanged",
       "fixedWidth",
@@ -2963,6 +2987,9 @@
       "enabled",
       "enabledChanged",
       "ensurePolished",
+      "ev",
+      "events",
+      "eventsChanged",
       "fixedHeight",
       "fixedHeightChanged",
       "fixedWidth",
@@ -7257,7 +7284,7 @@
     },
     "instanceId": {
      "t": "string",
-     "v": "ob42zfbpt"
+     "v": "yh5h4gbpt"
     },
     "lastWindowClosed": {
      "t": "signal"
@@ -7275,7 +7302,7 @@
     },
     "processId": {
      "t": "number",
-     "v": 5604
+     "v": 7126
     },
     "reload": {
      "t": "signal"
@@ -9773,6 +9800,9 @@
       "enabled",
       "enabledChanged",
       "ensurePolished",
+      "ev",
+      "events",
+      "eventsChanged",
       "fixedHeight",
       "fixedHeightChanged",
       "fixedWidth",
@@ -10771,6 +10801,9 @@
     "enabled",
     "enabledChanged",
     "ensurePolished",
+    "ev",
+    "events",
+    "eventsChanged",
     "fixedHeight",
     "fixedHeightChanged",
     "fixedWidth",
@@ -11172,7 +11205,14 @@
       "11",
       "12",
       "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
       "2",
+      "20",
       "3",
       "4",
       "5",
@@ -11208,6 +11248,16 @@
      "t": "signal"
     },
     "ensurePolished": {
+     "t": "signal"
+    },
+    "ev": {
+     "t": "signal"
+    },
+    "events": {
+     "len": 16,
+     "t": "array"
+    },
+    "eventsChanged": {
      "t": "signal"
     },
     "fixedHeight": {
@@ -11724,13 +11774,20 @@
      "keys": [
       "0",
       "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
       "2",
       "3",
       "4",
       "5",
       "6",
       "7",
-      "8"
+      "8",
+      "9"
      ],
      "t": "object"
     },
