@@ -69,8 +69,10 @@ class Harness:
     def __init__(self, plugin_dir, settings: dict | None = None, *, env: dict | None = None,
                  entry_point: str = "barWidget", module_name: str | None = None,
                  with_manifest_defaults: bool = False, snapshot=DEFAULT_SNAPSHOT,
-                 sandbox: str | None = None, keep_sandbox: bool = False, position: str = "top"):
+                 sandbox: str | None = None, keep_sandbox: bool = False, position: str = "top",
+                 qml_dir=None):
         self.plugin_dir = Path(plugin_dir).resolve()
+        self.qml_dir = Path(qml_dir).resolve() if qml_dir else QML_DIR
         self.manifest = json.loads((self.plugin_dir / "manifest.json").read_text())
         self.plugin_id = self.manifest["id"]
         self.module_name = module_name or self.plugin_id
@@ -162,11 +164,11 @@ class Harness:
         _current = self
         self._messages_start = len(_messages)
         self.engine = QQmlEngine()
-        self.engine.addImportPath(str(QML_DIR))
+        self.engine.addImportPath(str(self.qml_dir))
         self.engine.warnings.connect(self._on_warnings)
         self._qml_warnings = []
         comp = QQmlComponent(self.engine)
-        comp.setData(QByteArray(b"import FacadeMocks\nSlot {}\n"), QUrl.fromLocalFile(str(QML_DIR / "_slot_root.qml")))
+        comp.setData(QByteArray(b"import FacadeMocks\nSlot {}\n"), QUrl.fromLocalFile(str(self.qml_dir / "_slot_root.qml")))
         if comp.isError():
             raise HarnessError("mock slot failed to compile:\n" + comp.errorString())
         layout = {"left": [], "center": [], "right": [self.entry]}
@@ -247,7 +249,9 @@ class Harness:
 
     def call(self, name, *args):
         """Call a function declared on the widget (or a dotted path, e.g. 'status.restart')."""
-        return self.eval(f"({name})({', '.join(json.dumps(a) for a in args)})")
+        r = self.eval(f"({name})({', '.join(json.dumps(a) for a in args)})")
+        self.settle()
+        return r
 
     @property
     def text(self):

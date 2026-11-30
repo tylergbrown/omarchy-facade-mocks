@@ -9,8 +9,10 @@ from .harness import Harness, HarnessError
 PROBE_DIR = Path(__file__).resolve().parent.parent / "probe"
 
 
-def record_mock(probe_dir=PROBE_DIR, snapshot=None) -> dict:
+def record_mock(probe_dir=PROBE_DIR, snapshot=None, qml_dir=None) -> dict:
     kw = {"snapshot": snapshot} if snapshot else {}
+    if qml_dir:
+        kw["qml_dir"] = qml_dir
     with Harness(probe_dir, **kw) as h:
         # the probe's own helper commands are harmless; run them for real inside the sandbox
         for cmd in ("mkdir", "sh", "true"):
