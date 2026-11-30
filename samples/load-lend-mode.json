@@ -1,0 +1,19 @@
+click left: delivered
+{
+  "text": "󰀉",
+  "tooltipText": "Lend Mode: set an exit PIN first\nClick: set it up",
+  "active": false,
+  "visible": true,
+  "clickable": true,
+  "settings": {
+    "minutes": 30
+  },
+  "processes": [
+    "<plugins>/lend-mode/bin/lend status --json"
+  ],
+  "runs": [
+    "omarchy-launch-floating-terminal-with-presentation ''\\''<plugins>/lend-mode/bin/lend'\\'' setup'"
+  ],
+  "warnings": [],
+  "qmlErrors": []
+}

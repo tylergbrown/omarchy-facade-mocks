@@ -1,0 +1,66 @@
+$ fmock test tests examples -v
+test_behaviour_change_fails (test_diff.DiffAgainstReal.test_behaviour_change_fails) ... ok
+test_broken_qml_mock_is_caught_end_to_end (test_diff.DiffAgainstReal.test_broken_qml_mock_is_caught_end_to_end) ... ok
+test_deviation_rules_do_not_hide_real_members (test_diff.DiffAgainstReal.test_deviation_rules_do_not_hide_real_members) ... ok
+test_event_order_change_fails (test_diff.DiffAgainstReal.test_event_order_change_fails) ... ok
+test_every_documented_deviation_is_used (test_diff.DiffAgainstReal.test_every_documented_deviation_is_used) ... ok
+test_extra_member_fails (test_diff.DiffAgainstReal.test_extra_member_fails) ... ok
+test_kind_change_fails (test_diff.DiffAgainstReal.test_kind_change_fails) ... ok
+test_lifecycle_change_fails (test_diff.DiffAgainstReal.test_lifecycle_change_fails) ... ok
+test_missing_member_fails (test_diff.DiffAgainstReal.test_missing_member_fails) ... ok
+test_mocks_match_recorded_4_0_4 (test_diff.DiffAgainstReal.test_mocks_match_recorded_4_0_4) ... ok
+test_bar_ignores_clicks_like_moduleTargetClickable (test_harness.Clicks.test_bar_ignores_clicks_like_moduleTargetClickable) ... ok
+test_buttons_and_hide_tooltip (test_harness.Clicks.test_buttons_and_hide_tooltip) ... ok
+test_dimmed_still_clicks_and_wheel (test_harness.Clicks.test_dimmed_still_clicks_and_wheel) ... ok
+test_virtual_timers (test_harness.Clock.test_virtual_timers) ... ok
+test_assert_clean_catches_runtime_type_errors (test_harness.Errors.test_assert_clean_catches_runtime_type_errors) ... ok
+test_load_error_is_reported (test_harness.Errors.test_load_error_is_reported) ... ok
+test_missing_then_created_then_written (test_harness.Files.test_missing_then_created_then_written) ... ok
+test_writes_outside_the_sandbox_are_blocked (test_harness.Files.test_writes_outside_the_sandbox_are_blocked) ... ok
+test_bar_moduleName_settings_arrive_after_completion (test_harness.Injection.test_bar_moduleName_settings_arrive_after_completion) ... ok
+test_manifest_defaults_are_not_merged (test_harness.Injection.test_manifest_defaults_are_not_merged) ... ok
+test_only_declared_properties_are_injected (test_harness.Injection.test_only_declared_properties_are_injected) ... ok
+test_quickshell_env_and_qualified_color (test_harness.Injection.test_quickshell_env_and_qualified_color) ... ok
+test_shell_scoping_summon_toggle_isopen (test_harness.Injection.test_shell_scoping_summon_toggle_isopen) ... ok
+test_update_entry_inline_reinjects_own_entry_only (test_harness.Injection.test_update_entry_inline_reinjects_own_entry_only) ... ok
+test_ipc_call (test_harness.Ipc.test_ipc_call) ... ok
+test_bar_run_goes_through_execDetached (test_harness.Processes.test_bar_run_goes_through_execDetached) ... ok
+test_delay_and_stream_and_stop (test_harness.Processes.test_delay_and_stream_and_stop) ... ok
+test_exec_restart_ignores_the_old_runs_exit (test_harness.Processes.test_exec_restart_ignores_the_old_runs_exit) ... ok
+test_respond_function_and_real (test_harness.Processes.test_respond_function_and_real) ... ok
+test_scripted_output_and_order (test_harness.Processes.test_scripted_output_and_order) ... ok
+test_unscripted_command_fails_loudly (test_harness.Processes.test_unscripted_command_fails_loudly) ... ok
+test_clean_widget (test_lint.Lint.test_clean_widget) ... ok
+test_flags_each_pitfall (test_lint.Lint.test_flags_each_pitfall) ... ok
+test_manifest_errors (test_lint.Lint.test_manifest_errors) ... ok
+test_active_in_the_last_minute (test_later.LaterTest.test_active_in_the_last_minute) ... ok
+test_clicks (test_later.LaterTest.test_clicks) ... ok
+test_countdown_label_and_order (test_later.LaterTest.test_countdown_label_and_order) ... ok
+test_file_watch_picks_up_rewrites_and_survives_a_half_written_file (test_later.LaterTest.test_file_watch_picks_up_rewrites_and_survives_a_half_written_file) ... ok
+test_hidden_widget_gets_no_clicks (test_later.LaterTest.test_hidden_widget_gets_no_clicks) ... ok
+test_label_is_last_menu_segment_and_clipped (test_later.LaterTest.test_label_is_last_menu_segment_and_clipped) ... ok
+test_nothing_scheduled (test_later.LaterTest.test_nothing_scheduled) ... ok
+test_plugin_path_with_quote_and_space_is_shell_safe (test_later.LaterTest.test_plugin_path_with_quote_and_space_is_shell_safe) ... ok
+test_default_length_comes_from_the_cli_config (test_lend_mode.LendModeWidgetTest.test_default_length_comes_from_the_cli_config) ... ok
+test_first_run_asks_for_a_pin (test_lend_mode.LendModeWidgetTest.test_first_run_asks_for_a_pin) ... ok
+test_hidden_when_off_if_configured (test_lend_mode.LendModeWidgetTest.test_hidden_when_off_if_configured) ... ok
+test_interrupted_lend_offers_recovery (test_lend_mode.LendModeWidgetTest.test_interrupted_lend_offers_recovery) ... ok
+test_lending_shows_minutes_left_and_click_unlocks (test_lend_mode.LendModeWidgetTest.test_lending_shows_minutes_left_and_click_unlocks) ... ok
+test_ready_tooltip_and_start_lengths (test_lend_mode.LendModeWidgetTest.test_ready_tooltip_and_start_lengths) ... ok
+test_session_file_change_refreshes_at_once (test_lend_mode.LendModeWidgetTest.test_session_file_change_refreshes_at_once) ... ok
+test_widget_only_ever_runs_status (test_lend_mode.LendModeWidgetTest.test_widget_only_ever_runs_status) ... ok
+test_clicks_and_scroll_run_their_commands_then_refresh (test_waybar_bridge.WaybarBridgeTest.test_clicks_and_scroll_run_their_commands_then_refresh) ... ok
+test_continuous_stream_updates_per_line_and_restarts_after_exit (test_waybar_bridge.WaybarBridgeTest.test_continuous_stream_updates_per_line_and_restarts_after_exit) ... ok
+test_exec_if_gate_hides_the_module_while_it_fails (test_waybar_bridge.WaybarBridgeTest.test_exec_if_gate_hides_the_module_while_it_fails) ... ok
+test_format_alt_toggles_on_click_when_there_is_no_on_click (test_waybar_bridge.WaybarBridgeTest.test_format_alt_toggles_on_click_when_there_is_no_on_click) ... ok
+test_hide_empty_and_keep_space (test_waybar_bridge.WaybarBridgeTest.test_hide_empty_and_keep_space) ... ok
+test_json_output_sets_text_tooltip_and_active (test_waybar_bridge.WaybarBridgeTest.test_json_output_sets_text_tooltip_and_active) ... ok
+test_minimal_entry_without_manifest_defaults (test_waybar_bridge.WaybarBridgeTest.test_minimal_entry_without_manifest_defaults) ... ok
+test_plain_output_lines_text_tooltip_class (test_waybar_bridge.WaybarBridgeTest.test_plain_output_lines_text_tooltip_class) ... ok
+test_polls_on_interval_using_the_virtual_clock (test_waybar_bridge.WaybarBridgeTest.test_polls_on_interval_using_the_virtual_clock) ... ok
+test_waybar_signal_file_triggers_a_refresh (test_waybar_bridge.WaybarBridgeTest.test_waybar_signal_file_triggers_a_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 1.748s
+
+OK

@@ -1,0 +1,22 @@
+Widget.qml:
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import qs.Commons
+import qs.Commons as Commons
+import qs.Ui
+
+WidgetButton {
+  property var settings: ({})
+  text: settings.label
+  foreground: Color.foreground
+  Component.onCompleted: bar.run("notify-send loaded")
+  Process { id: p; command: ["date"]; onStdoutChanged: console.log("never fires on the real Process") }
+}
+$ fmock lint example.pitfalls/
+info: manifest barWidget.defaults are only shown by the settings panel; Omarchy 4.0.4 does not merge them into `settings` (enable writes just {"id"}), so keep a fallback for every key
+error: Widget.qml:11: bare `Color.` resolves to Qt's Color helpers on 4.0.4 (value undefined); add `import qs.Commons as Commons` and use `Commons.Color.`
+error: Widget.qml:13: Quickshell's Process has no such signal (its notify signals are stdoutParserChanged / stderrParserChanged / environmentClearChanged)
+warning: Widget.qml:12: Component.onCompleted reads bar/settings, but Omarchy 4.0.4 injects them after completion (bar is null, settings {} at that point); react in onBarChanged / onSettingsChanged or a binding instead
+warning: Widget.qml:10: settings read without a fallback; keys from the manifest's defaults are not there unless the user saved them (use a setting(name, fallback) helper)
