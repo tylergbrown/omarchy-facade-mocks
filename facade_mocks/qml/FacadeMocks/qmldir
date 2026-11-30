@@ -1,0 +1,4 @@
+module FacadeMocks
+PluginShellApi 1.0 PluginShellApi.qml
+PluginBarStateApi 1.0 PluginBarStateApi.qml
+Slot 1.0 Slot.qml

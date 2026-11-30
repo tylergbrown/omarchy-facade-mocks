@@ -36,6 +36,7 @@ QtObject {
   onRunningChanged: __fmSync()
   onIntervalChanged: if (__fmArmed) { Host.timerStop(root); Host.timerStart(root, interval, repeat) }
   onRepeatChanged: if (__fmArmed) { Host.timerStop(root); Host.timerStart(root, interval, repeat) }
-  Component.onCompleted: __fmSync()
+  function __fmOnFire(t) { if (t === root) __fmFire() }
+  Component.onCompleted: { Host.timerFire.connect(__fmOnFire); __fmSync() }
   Component.onDestruction: if (__fmArmed) Host.timerStop(root)
 }
