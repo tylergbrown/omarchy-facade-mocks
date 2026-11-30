@@ -21,6 +21,13 @@ QtObject {
 
   signal started()
   signal exited(int exitCode, int exitStatus)
+  // notify signals under their real (C++) names
+  signal environmentClearChanged()
+  signal stdoutParserChanged()
+  signal stderrParserChanged()
+  onClearEnvironmentChanged: environmentClearChanged()
+  onStdoutChanged: stdoutParserChanged()
+  onStderrChanged: stderrParserChanged()
 
   function exec(arg) {
     if (__fmActive) { Host.processKill(root); __fmActive = false; __fmPid = null; __fmFinishing = true; running = false; __fmFinishing = false }

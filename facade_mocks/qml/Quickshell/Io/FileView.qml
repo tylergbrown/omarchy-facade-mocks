@@ -33,6 +33,13 @@ QtObject {
   signal saveFailed(int error)
   signal fileChanged()
   signal adapterUpdated()
+  // notify signals under their real (C++) names; text/data are functions, these say they changed
+  signal textChanged()
+  signal dataChanged()
+  signal internalTextChanged()
+  signal internalDataChanged()
+  signal loadedOrAsyncChanged()
+  on__FmTextChanged: { internalTextChanged(); internalDataChanged(); textChanged(); dataChanged() }
 
   function text() {
     if (!__fmLoadedOnce && path !== "" && (blockLoading || blockAllReads)) __fmSyncRead()

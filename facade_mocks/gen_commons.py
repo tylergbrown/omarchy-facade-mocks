@@ -148,7 +148,12 @@ def emit_members(members, methods, owner, indent, out, warned_name):
         elif t == "object":
             if is_qobject(d):
                 kind = kind_of(d)
-                if kind:
+                if kind == "Process":
+                    m = d.get("m", {})
+                    parsers = [f"{s}: StdioCollector {{}}" for s in ("stdout", "stderr")
+                               if m.get(s, {}).get("t") == "object"]
+                    out.append(pad + f"property QtObject {k}: Process {{ {'; '.join(parsers)} }}")
+                elif kind:
                     out.append(pad + f"property QtObject {k}: {kind} {{}}")
                 elif "m" in d:
                     out.append(pad + f"property QtObject {k}: QtObject {{")

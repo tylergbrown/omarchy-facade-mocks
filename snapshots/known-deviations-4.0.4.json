@@ -1,0 +1,41 @@
+{
+  "about": "Differences between Facade Mocks and the recorded Omarchy 4.0.4 facades that QML itself cannot express. Each one is matched by regex on the diff path and printed as 'documented', never silently ignored. Anything not listed here fails `fmock diff`.",
+  "deviations": [
+    {
+      "area": "shapes",
+      "path": "(.*\\.)?(FileView|colorsFile|shellFile|userShellFile|fontconfigFile|windowNoGapsToggle)\\.loaded",
+      "reason": "Quickshell's C++ FileView has both a read-only `loaded` property and a `loaded()` signal; a QML type can only declare the signal (which is what `onLoaded:` needs)"
+    },
+    {
+      "area": "shapes",
+      "path": "(.*\\.)?(FileView|colorsFile|shellFile|userShellFile|fontconfigFile|windowNoGapsToggle)\\.__(text|data|path|preload|printErrors|blockLoading|blockAllReads)Changed",
+      "reason": "QML auto-generates <prop>Changed for the internal __ properties; the C++ type notifies through internalTextChanged / internalDataChanged etc., which the mock also has"
+    },
+    {
+      "area": "shapes",
+      "path": "(.*\\.)?(Process|fcMatchProc|gapsOutProc|hyprctlProc)\\.(stdoutChanged|stderrChanged|clearEnvironmentChanged)",
+      "reason": "QML auto-generates <prop>Changed; real Process notifies as stdoutParserChanged / stderrParserChanged / environmentClearChanged, which the mock also declares and emits. Do not write onStdoutChanged: in a plugin, it does not exist on the real Process"
+    },
+    {
+      "area": "shapes",
+      "path": "StdioCollector\\.textChanged",
+      "reason": "QML auto-generates textChanged for the mock's text property; the real StdioCollector notifies text changes via dataChanged (also present in the mock)"
+    },
+    {
+      "area": "shapes",
+      "path": "(.*\\.)?(Timer|refreshTimer)\\.parentChanged",
+      "reason": "QML auto-generates parentChanged for the mock Timer's `parent` property; QtQuick's Timer has no notify signal for it"
+    },
+    {
+      "area": "shapes",
+      "path": "Quickshell\\.(appId|shellDir|shellRoot|shellId|configDir|cacheDir|dataDir|stateDir|instanceId|processId|launchTime)Changed",
+      "reason": "these Quickshell singleton properties are CONSTANT in C++ (no notify signal); QML cannot declare a property without one"
+    },
+    {
+      "area": "events",
+      "source": "process",
+      "real": ["exited:.*", "runningChanged:false"],
+      "reason": "real Quickshell emits exited() and then runningChanged(false); a QML mock cannot change `running` without notifying first, so the mock notifies runningChanged(false) just before exited(). Inside onExited `running` is false in both, and restarting from onExited works in both"
+    }
+  ]
+}

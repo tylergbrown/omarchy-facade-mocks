@@ -29,7 +29,7 @@ QtObject {
   function controlFill(focused, hot, f, a) { return focused ? focusFillFor(f, a, a) : (hot ? hoverFillFor(f, a, a) : normalFillFor(f, a, a)) }
   property real cornerRadius: 0
   property real effectiveSpacingScale: 1
-  property QtObject fcMatchProc: Process {}
+  property QtObject fcMatchProc: Process { stdout: StdioCollector {} }
   property real focusBorderAlpha: 0.25
   property color focusBorderColor: "#40a9b1d6"
   function focusBorderFor(f, a, u) { return Util.alpha(focusStateColor(f, a, u), focusBorderAlpha) }
@@ -64,7 +64,7 @@ QtObject {
   function fontToken(key, fallback) { var n = Number(fontOverrides[key]); return (isFinite(n) && n > 0) ? Math.round(n) : fallback }
   property QtObject fontconfigFile: FileView {}
   property real gapsOut: 5
-  property QtObject gapsOutProc: Process {}
+  property QtObject gapsOutProc: Process { stdout: StdioCollector {} }
   property real hoverBorderAlpha: 0.25
   property color hoverBorderColor: "#40a9b1d6"
   function hoverBorderFor(f, a, u) { return Util.alpha(hoverStateColor(f, a, u), hoverBorderAlpha) }
@@ -74,7 +74,7 @@ QtObject {
   property real hoverFillAlpha: 0.08
   function hoverFillFor(f, a, u) { return Util.alpha(hoverStateColor(f, a, u), hoverFillAlpha) }
   function hoverStateColor(f, a, u) { return resolveStateColor(hoverColorToken, f, a, u, f) }
-  property QtObject hyprctlProc: Process {}
+  property QtObject hyprctlProc: Process { stdout: StdioCollector {} }
   property string menuFontFamily: "monospace"
   property real normalBorderAlpha: 0.4
   property color normalBorderColor: "#66a9b1d6"

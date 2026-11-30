@@ -170,6 +170,10 @@ class Host(QObject):
     def hasQtVersion(self, major, minor):
         return (6, 12) >= (major, minor)
 
+    @Slot(QObject, result=QObject)
+    def parentOf(self, obj):
+        return obj.parent() if obj is not None else None
+
     @Slot(str, "QVariant")
     def record(self, kind, args):
         self.calls.append((kind, _plain(args)))

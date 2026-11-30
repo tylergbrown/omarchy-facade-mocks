@@ -17,7 +17,7 @@ QtObject {
   readonly property string instanceId: "fmock0001"
   readonly property int processId: Host.pid()
   readonly property var launchTime: new Date(Host.launchTimeMs())
-  readonly property var screens: []
+  readonly property list<QtObject> screens: []
   property string workingDirectory: Host.path("home")
   property string clipboardText: ""
   property bool watchFiles: false
@@ -26,7 +26,7 @@ QtObject {
   signal reloadCompleted()
   signal reloadFailed(string errorString)
 
-  function env(name) { return Host.env(String(name)) }
+  function env(name) { var v = Host.env(String(name)); return v === undefined ? null : v }
   function execDetached(context) { Host.execDetached(context) }
   function reload(hard) { Host.record("Quickshell.reload", [hard === true]) }
   function inhibitReloadPopup() {}

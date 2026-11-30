@@ -10,7 +10,7 @@ QtObject {
   property bool running: false
   property bool repeat: false
   property bool triggeredOnStart: false
-  property QtObject parent: null
+  property QtObject parent: Host.parentOf(root)
   signal triggered()
 
   function start() { running = true }
