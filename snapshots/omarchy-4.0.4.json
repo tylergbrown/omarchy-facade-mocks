@@ -160,8 +160,8 @@
   }
  },
  "events": [
-  "writer.loadFailed:2",
   "missing.loadFailed:2",
+  "writer.loadFailed:2",
   "writer.saved",
   "runningChanged:true",
   "started",
@@ -169,13 +169,19 @@
   "split.read:\"b\"",
   "split.read:\"c\"",
   "collector.streamFinished:\"err\"",
-  "exited:[3,0,\"err\"]",
+  "exited:[3,0,\"err\",\"running=false\",\"pid=null\"]",
   "runningChanged:false",
+  "re.exited:1",
+  "re.exited:2",
   "watcher.loaded:\"one\"",
   "watcher.textBeforeWrite:\"one\"",
+  "step2.done",
   "watcher.fileChanged",
   "writer.saved",
-  "watcher.loaded:\"two\""
+  "watcher.loaded:\"two\"",
+  "step3",
+  "watcher.textAfterWrite:\"two\"",
+  "re.starts:2"
  ],
  "format": 1,
  "lifecycle": {
@@ -997,6 +1003,8 @@
       "pressable",
       "pressableChanged",
       "pressed",
+      "reStarts",
+      "reStartsChanged",
       "record",
       "registeredBar",
       "registeredBarChanged",
@@ -2190,6 +2198,8 @@
       "pressable",
       "pressableChanged",
       "pressed",
+      "reStarts",
+      "reStartsChanged",
       "record",
       "registeredBar",
       "registeredBarChanged",
@@ -3057,6 +3067,8 @@
       "pressable",
       "pressableChanged",
       "pressed",
+      "reStarts",
+      "reStartsChanged",
       "record",
       "registeredBar",
       "registeredBarChanged",
@@ -7284,7 +7296,7 @@
     },
     "instanceId": {
      "t": "string",
-     "v": "yh5h4gbpt"
+     "v": "c5749gbpt"
     },
     "lastWindowClosed": {
      "t": "signal"
@@ -7302,7 +7314,7 @@
     },
     "processId": {
      "t": "number",
-     "v": 7126
+     "v": 9264
     },
     "reload": {
      "t": "signal"
@@ -9870,6 +9882,8 @@
       "pressable",
       "pressableChanged",
       "pressed",
+      "reStarts",
+      "reStartsChanged",
       "record",
       "registeredBar",
       "registeredBarChanged",
@@ -10871,6 +10885,8 @@
     "pressable",
     "pressableChanged",
     "pressed",
+    "reStarts",
+    "reStartsChanged",
     "record",
     "registeredBar",
     "registeredBarChanged",
@@ -11213,6 +11229,7 @@
       "19",
       "2",
       "20",
+      "21",
       "3",
       "4",
       "5",
@@ -11254,7 +11271,7 @@
      "t": "signal"
     },
     "events": {
-     "len": 16,
+     "len": 22,
      "t": "array"
     },
     "eventsChanged": {
@@ -11681,6 +11698,13 @@
     "pressed": {
      "t": "signal"
     },
+    "reStarts": {
+     "t": "number",
+     "v": 2
+    },
+    "reStartsChanged": {
+     "t": "signal"
+    },
     "record": {
      "t": "signal"
     },
@@ -11780,6 +11804,7 @@
       "13",
       "14",
       "15",
+      "16",
       "2",
       "3",
       "4",

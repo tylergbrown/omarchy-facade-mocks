@@ -64,7 +64,15 @@ WidgetButton {
     stderr: StdioCollector { id: evErr; waitForEnd: true; onStreamFinished: root.ev("collector.streamFinished", evErr.text) }
     onStarted: root.ev("started")
     onRunningChanged: root.ev("runningChanged", running)
-    onExited: function(code, status) { root.ev("exited", [code, status, evErr.text]) }
+    onExited: function(code, status) { root.ev("exited", [code, status, evErr.text, "running=" + running, "pid=" + (processId === null ? "null" : typeof processId)]) }
+  }
+  // restart from inside onExited: does `running = true` there start it again?
+  property int reStarts: 0
+  Process {
+    id: evRe
+    command: ["true"]
+    onStarted: root.reStarts++
+    onExited: { root.ev("re.exited", root.reStarts); if (root.reStarts === 1) running = true }
   }
   FileView {
     id: evWriter
@@ -87,8 +95,8 @@ WidgetButton {
   FileView { id: evMissing; path: root.stateDir + "/does-not-exist.json"; printErrors: false
     onLoaded: root.ev("missing.loaded"); onLoadFailed: function(err) { root.ev("missing.loadFailed", err) } }
   Timer { id: evStep1; interval: 400; onTriggered: { evWatcher.path = root.stateDir + "/watched.txt"; evStep2.start() } }
-  Timer { id: evStep2; interval: 600; onTriggered: { root.ev("watcher.textBeforeWrite", evWatcher.text()); evWriter.setText("two"); evStep3.start() } }
-  Timer { id: evStep3; interval: 800; onTriggered: root.ev("watcher.textAfterWrite", evWatcher.text()) }
+  Timer { id: evStep2; interval: 600; onTriggered: { root.ev("watcher.textBeforeWrite", evWatcher.text()); evWriter.setText("two"); root.ev("step2.done"); evStep3.start() } }
+  Timer { id: evStep3; interval: 800; onTriggered: { root.ev("step3"); root.ev("watcher.textAfterWrite", evWatcher.text()); root.ev("re.starts", root.reStarts) } }
 
   function rel(s) { return String(s).split(root.pluginDir).join("<PLUGIN_DIR>/") .split("<PLUGIN_DIR>//").join("<PLUGIN_DIR>/") }
 
@@ -180,8 +188,8 @@ WidgetButton {
   Process {
     id: mk
     command: ["mkdir", "-p", root.stateDir]
-    onExited: { evWriter.setText("one"); evProc.running = true; evStep1.start(); kick.start() }
+    onExited: { evWriter.setText("one"); evProc.running = true; evRe.running = true; evStep1.start(); kick.start() }
   }
-  Timer { id: kick; interval: 3000; onTriggered: { out.setText(root.record()); root.done = true } }
+  Timer { id: kick; interval: 6000; onTriggered: { out.setText(root.record()); root.done = true } }
   FileView { id: out; path: root.outPath; printErrors: true }
 }

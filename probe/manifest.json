@@ -10,7 +10,7 @@
   "entryPoints": { "barWidget": "Widget.qml" },
   "barWidget": {
     "displayName": "Facade Probe",
-    "description": "Writes facade shapes to ~/.local/state/facade-probe/shapes.json a few seconds after it loads.",
+    "description": "Writes facade shapes to ~/.local/state/facade-probe/shapes.json about six seconds after it loads.",
     "category": "Developer",
     "allowMultiple": false,
     "defaultSection": "right",
